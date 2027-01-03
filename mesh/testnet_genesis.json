@@ -1,0 +1,17 @@
+{
+ "name": "BYTE-testnet-3 2026-12-14",
+ "issuer": "3c8dc30b696df354ea1f46bbfe50c4d9a569a68309d9b999a4d75eb0110c1d7a",
+ "network": "9bc80710e1f6045022ea3ebd86c3dbd57c8d9fcc2d5c4e420d63427854344655",
+ "allocation": [
+  {
+   "network": "9bc80710e1f6045022ea3ebd86c3dbd57c8d9fcc2d5c4e420d63427854344655",
+   "from": "3c8dc30b696df354ea1f46bbfe50c4d9a569a68309d9b999a4d75eb0110c1d7a",
+   "to": "077762a6190d1c8b78a33b4c6e5a3d3db4c3bc05912a290d0e803ea95af1e2df",
+   "amount": 1000000000000000000000000000,
+   "counter": 0,
+   "reference": "",
+   "chip": null,
+   "sig": "b6ef6c008b57e5cce59b7d60ac3377ba6b462119ff5522350d8374335a289250744aa5488d3960312aebd48d313d2f2e7d5949fac1721638a17bb560cbee9500"
+  }
+ ]
+}
