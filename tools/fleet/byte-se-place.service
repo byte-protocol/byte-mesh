@@ -1,0 +1,24 @@
+# /etc/systemd/system/byte-se-place.service  (task c5a4; UNTESTED on a device)
+# The chip signs the beacon of every round (tools/se_place.py serve); the place lives only while this runs.
+[Unit]
+Description=BYTE secure element place signer (ATECC608 Trust&GO)
+After=byte-node.service
+Requires=byte-node.service
+
+[Service]
+User=byte
+Group=byte
+SupplementaryGroups=i2c
+WorkingDirectory=/opt/byte-mesh
+EnvironmentFile=/var/lib/byte/node/token.env      # BYTE_TOKEN=<X-Byte-Token from config.json>
+ExecStart=/opt/byte-mesh/venv/bin/python -u tools/se_place.py serve --every 5
+Restart=always
+RestartSec=5
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+DeviceAllow=/dev/i2c-1 rw
+
+[Install]
+WantedBy=multi-user.target
