@@ -1,0 +1,104 @@
+{
+ "time": "2026-12-11 18:55:09",
+ "steps": [
+  {
+   "step": "counter exists",
+   "ok": true
+  },
+  {
+   "step": "AK sits in the TPM of the EK certificate (credential activation)",
+   "ok": true,
+   "ek_cert_issuer_cn": "CSME ADL PTT 01SVN",
+   "ak_name": "000bb1d258f02af0f55a47745322ae8ea5676e3b359c1e632e65a74ef2bd9db1f40b"
+  },
+  {
+   "step": "spend A accepted offline by the receiver",
+   "ok": true,
+   "value": 6,
+   "exclusive": [
+    true,
+    true,
+    true
+   ],
+   "check": {
+    "value": 6,
+    "clock": 49395292585,
+    "firmware": 168885063337773272
+   }
+  },
+  {
+   "step": "attack 1: second spend of the same note refused by the chip",
+   "ok": true,
+   "chip": "counter is at 6, note value 6 is already used"
+  },
+  {
+   "step": "attack 2: A's proof does not count for B",
+   "ok": true,
+   "receiver": "audit digest does not match: other text, other counter or other value"
+  },
+  {
+   "step": "attack 3: TPM-signed sequence without increment does not count",
+   "ok": true,
+   "counter_read": 6,
+   "receiver": "audit digest does not match: other text, other counter or other value"
+  },
+  {
+   "step": "attack 4: re-created counter never comes back to v",
+   "ok": true,
+   "value_after": 7,
+   "note_value": 6,
+   "same_name": true
+  },
+  {
+   "step": "attack 4b: spend of v after re-creating refused by the chip",
+   "ok": true,
+   "chip": "counter is at 7, note value 6 is already used"
+  },
+  {
+   "step": "next note spends normally, no upper limit",
+   "ok": true,
+   "value": 8
+  }
+ ],
+ "ak_public": "ACMACwAFAHIAAAAQABgACwADABAAIBQFmOGvfKNLGVFYn50QqWRx4O3vc4d+AO/6RHT5XoFWACBIIAND0RJ0Y/MCUcXd4aqfI5Q2EfgXQVsT9V3DqLKYnA==",
+ "counter_public": "AVCxfgALIgQAFAAAAAg=",
+ "ek_cert": "MIIDfDCCAwOgAwIBAgIQc73Dmp1Q9EBVcGxmI+2o+DAKBggqhkjOPQQDAzAeMRwwGgYDVQQDDBNDU01FIEFETCBQVFQgIDAxU1ZOMB4XDTIxMDYyMzAwMDAwMFoXDTQ5MTIzMTIzNTk1OVowADCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAOpamwyuLqIWhLbzoDctzSIDLL3NVOy5NouSj1tXtTtgIy/69SqVdz9soAdIl0fgwHLPUaROdQvQQt5D7LNbntpOQLMab7DgSMOfFZoeWyCHUkBR/LCi+DpomRnkEHOSjOWJoqEOa1kvA8gFWOvy/haMRUIGtz376YQAvZ8zCj6Cc1Q3dmxVsYkI/PCtM939uiNA9RI7x/IIkpFsU5Y2GPVxfQRcNsG/BxFhlfQ00qnKw6qr8dfwr2SuOQsSkO1LTUJRsITnr1xl9P70sLr2tlm8mj9iuETNRH583ZYwp1Zxl/FrpzWK3L+QSpwyeD4+lgZf1/vh53hLYT++g/6PHPUCAwEAAaOCAXQwggFwMB8GA1UdIwQYMBaAFPOhSWy8d02C+SSG5GPyyJY6C00CMA8GA1UdEwEB/wQFMAMBAQAwDgYDVR0PAQH/BAQDAgUgMIGgBgNVHR8EgZgwgZUwgZKgSqBIhkZodHRwczovL3RzY2kuaW50ZWwuY29tL2NvbnRlbnQvT25EaWVDQS9jcmxzL09EQ0FfQ0EyX0NTTUVfSW5kaXJlY3QuY3JsokSkQjBAMSYwJAYDVQQLDB1PRENBIENBMiBDU01FIEludGVybWVkaWF0ZSBDQTEWMBQGA1UEAwwNd3d3LmludGVsLmNvbTAQBgNVHSUECTAHBgVngQUIATAlBgNVHQkBAQAEGzAZMBcGBWeBBQIQMQ4wDAwDMi4wAgEAAgIAijBQBgNVHREBAf8ERjBEpEIwQDEWMBQGBWeBBQIBDAtpZDo0OTRFNTQ0MzEOMAwGBWeBBQICDANBREwxFjAUBgVngQUCAwwLaWQ6MDI1ODAwMTIwCgYIKoZIzj0EAwMDZwAwZAIwIq2A5D38GXNNi2iZi8GmtUMZzUdqEDIT/s03u69cP5gKVOZFjrRLie+qqJOcGSBAAjAqJGxixlPXyksWtEKE9P1u0PdDn8dnJ5ZnYUhMEtmmCiXt1U0dYnh7qwdBwdUnc88=",
+ "diag_a": {
+  "exclusive": 1,
+  "digest": "4a1fd291956555025619238d28dc0201d3b7c86f9b317b8bec4c3df870bd79d7",
+  "log": [
+   [
+    "7d400fde7f60429fd23b74c12e96b87ca4d575532d0eb457b76ab58727cabc03",
+    "86435ff5bea73cb65935b5ac8e8f61d25c0458cacbda7b9c85bc0ad421cb4e6b"
+   ],
+   [
+    "1907d40dae4d825deeb5138dea9ee643d6d805037b118b2a3da24bafcac345ec",
+    "9497918f668cba657edb9752ecb068e74454ac3650237956c2f6d0ca7516d7e0"
+   ],
+   [
+    "2599b899cf5ba2d819669bef9c8dee12fd8b705a4afe48a21b8d59773bd17b2c",
+    "3c228aac88851379497b0aff386c33108d748cb212ab2b0ae5f07a4efaf9c9c2"
+   ]
+  ],
+  "digest_from_log": "4a1fd291956555025619238d28dc0201d3b7c86f9b317b8bec4c3df870bd79d7"
+ },
+ "proof_a": {
+  "text": "BYTE-NOTE1 transfer A: note v=6 -> device A 25 BYTE",
+  "value": 6,
+  "attest": "/1RDR4AWACIAC02lgA79+GgJQO9N4jaQoFPjJGyndjqoduVbnfE0FVdoABCpz5vX0SMYUOpfKPPpZSvaAAAAC4AwWakAAACpAAAAAAECWAASAB4I2AEAIEof0pGVZVUCVhkjjSjcAgHTt8hvmzF7i+xMPfhwvXnX",
+  "sig": "ABgACwAg56hmI5gfpxQxmE/exE7zw/3rMlHoYoiTMfFW6C2whwwAIMiRJN4Uks0pscxTYH8QXeYS1IXGb0Ik+3V1VO8xzQ3q"
+ },
+ "proof_b_forged": {
+  "text": "BYTE-NOTE1 transfer B: note v=6 -> device B 25 BYTE",
+  "value": 6,
+  "attest": "/1RDR4AWACIAC02lgA79+GgJQO9N4jaQoFPjJGyndjqoduVbnfE0FVdoAAF4AAAAC4AwWiYAAACpAAAAAAECWAASAB4I2AEAIOWVGyf7ulZX52rwESD1elygHpAaDpAGenKofLZFc3yk",
+  "sig": "ABgACwAgXUvILwSLGbC4yQt01qKpUY0aVcSChVumjlj9zhNx1pMAIIathG0ZWlJZ95b81mfVZhmYOLDnzg8A9M145XTdmmpI"
+ },
+ "proof_c": {
+  "text": "BYTE-NOTE1 transfer C: change note v=8 -> 999999999999999 BYTE",
+  "value": 8,
+  "attest": "/1RDR4AWACIAC02lgA79+GgJQO9N4jaQoFPjJGyndjqoduVbnfE0FVdoABA0LxT/QLjJBbMS2eFexRt4AAAAC4AwW3wAAACpAAAAAAECWAASAB4I2AEAIAddaFm/BneXUFgreHelqM2cGtPbLuObjFGq5lVlwA0Z",
+  "sig": "ABgACwAgcIPGTxF60YodHpjmO70vQIwZIUtHzp43q6hGwpErB+MAIETs6Wb2JQ9qAdZxIky4NN0JufhIAEhfZkFI+SKVPgYH"
+ },
+ "pass": true
+}

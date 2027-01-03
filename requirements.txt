@@ -1,0 +1,18 @@
+# Third-party packages of byte-mesh (everything else is the Python standard library, Python >= 3.10).
+# Minimum versions = the versions the tests ran with on 2026-12-11 (Python 3.10, Windows PC).
+# Install: python -m pip install -r requirements.txt
+
+# Core: keys, signatures, sealing (mesh/crypto.py, mesh/link.py, mesh/shares.py)
+cryptography>=50.0.2
+
+# Data over a phone call (mesh/phone/*, tests/test_phone_call.py)
+numpy>=2.2.6
+reedsolo>=1.7.0
+
+# Optional: smaller images at the internet exit (mesh/internet_exit.py works without it). 12.3.0 is the newest wheel
+# for Python 3.10; the exit opens only JPEG/PNG/GIF/WebP (see tools/third_party_check.py, docs/THIRD-PARTY-CHECK.md)
+Pillow>=12.3.0
+
+# Hosted programs (mesh/programs, docs/PROGRAMS.md): the WebAssembly sandbox. Optional: without it the node says
+# «this device cannot run programs» (Android/armv7 have no wheel). Windows, Linux x86_64/aarch64, macOS.
+wasmtime>=51.0.0
