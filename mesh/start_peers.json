@@ -1,0 +1,8 @@
+[
+ {
+  "host": "vaestryqngvfwcltvdgre6sbjec6esv46muzz5brsybyqqb4xonc7bad.onion",
+  "port": 8481,
+  "kind": "internet",
+  "label": "BYTE start node 1 (Tor onion service)"
+ }
+]

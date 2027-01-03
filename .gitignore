@@ -1,0 +1,6 @@
+data/
+.secret.json
+__pycache__/
+mesh/build.json
+apps/core_sample.json
+test_output/

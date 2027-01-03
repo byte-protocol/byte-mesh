@@ -1,0 +1,25 @@
+{
+ "ok": true,
+ "activated": true,
+ "ak_name": "000b7f4bf365523ea3f6afac8b1087fd548408c7cb3a6c1fa9c5502c7e813e95b62f",
+ "check": {
+  "ok": true,
+  "name": "000b7f4bf365523ea3f6afac8b1087fd548408c7cb3a6c1fa9c5502c7e813e95b62f",
+  "enrolled": true,
+  "ek_issuer_root": true,
+  "why": "AK enrolled by credential activation"
+ },
+ "ek_cert_sha256": "0e0e0d1b4e1988f7f9bd65a0032dfa024c5d25bef79da2fd7f1e936e3259f21a",
+ "record": {
+  "000b7f4bf365523ea3f6afac8b1087fd548408c7cb3a6c1fa9c5502c7e813e95b62f": {
+   "ak_public": "0023000b00050072000000100018000b000300100020eda479fde258d686653bc27bef41b4bb8f15dfdbcbfcf21a51c35aa98780ecd80020c1cc527261ce16ad2303b47f5f052716f8106c1c439bf923ff56d86fcaee358e",
+   "ek_cert": "MIID2zCCA4GgAwIBAgILAMTKeodywMcMjEIwCgYIKoZIzj0EAwIwVTFTMB8GA1UEAxMYTnV2b3RvbiBUUE0gUm9vdCBDQSAxMTEwMCUGA1UEChMeTnV2b3RvbiBUZWNobm9sb2d5IENvcnBvcmF0aW9uMAkGA1UEBhMCVFcwHhcNMTgwOTA3MDY0MTUwWhcNMzgwOTAzMDY0MTUwWjAAMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAka2ucTj62HgnLSw21fjlo8ym+Ct87WjbGZPcrxv4aCBJNICzYV+a5eRx2/W10DlAxfnH45ihxqtCXn+YmH/KQxiGOrnHph4OG5zaUEeqthflSaQDflKhNmlhXQ4kMoq/spd65WrO2aBgRVA4kdwuaFHLAElgaCOy76saTHUUey5Hjj9mlbI15hx6IXUNV3+Hn2sTaYlU5iMjNJ1aXan2Q/O5158diKzFPMzSdrlUYJxrJA3FptbIY9qXGceX+WK2Qdtl36TEIPuLYm/I0b4JyLy+QWj8SS/Z3uuC+yoOUPX1o6spIhtpm9C80Yb63ymbPkhKyfuHVqgmSBI1INvxnQIDAQABo4IBwDCCAbwwSgYDVR0RAQH/BEAwPqQ8MDoxODAUBgVngQUCARMLaWQ6NEU1NDQzMDAwEAYFZ4EFAgITB05QQ1Q2eHgwDgYFZ4EFAgMTBWlkOjEzMAwGA1UdEwEB/wQCMAAwEAYDVR0lBAkwBwYFZ4EFCAEwHwYDVR0jBBgwFoAUFZHUtur5jQEEhktpA6SN0AJgd9MwDgYDVR0PAQH/BAQDAgUgMHAGA1UdCQRpMGcwFgYFZ4EFAhAxDTALDAMyLjACAQACAXQwTQYFZ4EFAhIxRDBCAgEAAQH/oAMKAQGhAwoBAKIDCgEAoxUwExYDMy4xCgEECgEBAQH/oAMKAQKkDzANFgUxNDAtMgoBAgEBAKUDAQEAMEEGA1UdIAQ6MDgwNgYEVR0gADAuMCwGCCsGAQUFBwIBFiBodHRwOi8vd3d3Lm51dm90b24uY29tL3NlY3VyaXR5LzBoBggrBgEFBQcBAQRcMFowWAYIKwYBBQUHMAKGTGh0dHA6Ly93d3cubnV2b3Rvbi5jb20vc2VjdXJpdHkvTlRDLVRQTS1FSy1DZXJ0L051dm90b24gVFBNIFJvb3QgQ0EgMTExMC5jZXIwCgYIKoZIzj0EAwIDSAAwRQIgdQNWiL0UqX+nvLMrrmVmm+z+qo4jfWCs7Z61iXWINFgCIQDyWh3t0WKvY0+nowu9q8yEZZy8iiKj2XQWKoaxENgI7Q==",
+   "ek_chain": [],
+   "tpm": "Nuvoton NTC TPM 2.0, Notebook (DIR) of the owner",
+   "ek_cert_issuer": "",
+   "enrolled": "2026-12-26 15:07, TPM2_ActivateCredential against the EK of that certificate (tools/tpm_helper/enrol_ak.py)",
+   "evidence": "notebook_ak_record-2026-12-26.json (enrol_ak.py live on the Notebook)",
+   "ek_chain_source": "the TPM carries no chain index; the issuer is one of the bundled maker CAs (mesh/roots/tpm_ek_roots.pem)"
+  }
+ }
+}
