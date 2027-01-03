@@ -1,0 +1,27 @@
+# /etc/systemd/system/byte-node.service  (task c5a4; UNTESTED on a device)
+# The BYTE node on a relay device. the owner's rule: permanent services only on his order; a fleet device IS the product.
+[Unit]
+Description=BYTE mesh node (relay device)
+After=network-online.target user@example.invalid
+Wants=network-online.target
+
+[Service]
+User=byte
+Group=byte
+WorkingDirectory=/opt/byte-mesh
+ExecStart=/opt/byte-mesh/venv/bin/python -u -m mesh.node --config /var/lib/byte/node/config.json
+Restart=always
+RestartSec=5
+# hardening
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/lib/byte
+PrivateTmp=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+MemoryMax=400M
+
+[Install]
+WantedBy=multi-user.target

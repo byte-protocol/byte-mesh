@@ -1,0 +1,14 @@
+phase            plain    codebook  factor
+connect            4205 B   2617 B  1.61
+5 chat messages       0 B   3789 B  0.00
+chat messages delivered (plain/codebook): 0 5
+text (close to the training phrases) de 57 -> 24
+text (close to the training phrases) en 53 -> 22
+text (close to the training phrases) fr 60 -> 17
+text (close to the training phrases) it 41 -> 16
+text (close to the training phrases) es 48 -> 17
+text (held out, not in the dictionary) de 61 -> 52
+text (held out, not in the dictionary) en 62 -> 46
+text (held out, not in the dictionary) fr 69 -> 46
+text (held out, not in the dictionary) it 60 -> 47
+text (held out, not in the dictionary) es 61 -> 47
