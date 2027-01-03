@@ -1,0 +1,55 @@
+{
+ "_comment": "Advisories read and judged for BYTE (tools/third_party_check.py, release checklist R19). Key = advisory id (one advisory of one component) or name@version (every advisory of that version). Every entry carries the date until which the judgement holds; after it the check fails again until someone re-reads the advisory. Judged 31.12.2026, release watch run 17.",
+ "accepted": {
+  "GHSA-537c-gmf6-5ccf": {
+   "component": "cryptography",
+   "reason": "Android wheel 42.0.8 (Chaquopy) links the platform's libcrypto_python.so (OpenSSL 3.0.18, read from the APK), not the wheel's static OpenSSL. The June 2026 issues are PKCS7_verify() and CMS AuthEnvelopedData; the node uses neither PKCS#7 nor CMS (X.509 parsing, ECDSA, X25519, ChaCha20-Poly1305, TLS client via Python ssl). Re-read with the next Chaquopy target that ships OpenSSL 3.0.21.",
+   "until": "2027-03-31"
+  },
+  "GHSA-79v4-65xg-pq4g": {
+   "component": "cryptography",
+   "reason": "OpenSSL in the wheel: the Android wheel links the platform OpenSSL 3.0.18; the February 2025 advisory names OpenSSL 3.0 as not affected.",
+   "until": "2027-03-31"
+  },
+  "GHSA-h4gh-qq45-vh27": {
+   "component": "cryptography",
+   "reason": "OpenSSL in the wheel: the Android wheel links the platform OpenSSL 3.0.18, the September 2024 advisory is fixed in 3.0.15.",
+   "until": "2027-03-31"
+  },
+  "GHSA-jwv3-5hgf-82ww": {
+   "component": "cryptography",
+   "reason": "Exponential path building in cryptography's X.509 verifier: the node never uses that verifier; mesh/attest.py verify_chain walks a chain of at most CHAIN_MAX certificates pairwise with its own signature checks against pinned roots.",
+   "until": "2027-03-31"
+  },
+  "GHSA-m2h6-j472-rp4c": {
+   "component": "cryptography",
+   "reason": "DNS name constraints of cryptography's X.509 verifier: the node never verifies a peer name with cryptography; TLS at the internet exit goes through Python's ssl module.",
+   "until": "2027-03-31"
+  },
+  "GHSA-m959-cc7f-wv43": {
+   "component": "cryptography",
+   "reason": "DNS name constraints of cryptography's X.509 verifier (see GHSA-m2h6-j472-rp4c): not used by the node.",
+   "until": "2027-03-31"
+  },
+  "GHSA-r6ph-v2qm-q3c2": {
+   "component": "cryptography",
+   "reason": "Missing subgroup check on binary (SECT) curves: the node loads EC keys only as P-256 (tpmproof.py builds the AK from x/y on SECP256R1; attest.py verify_chip takes the SPKI of a leaf certificate that chained to a pinned Google root first), no key agreement on EC keys from the network (X25519 only).",
+   "until": "2027-03-31"
+  },
+  "pillow@12.3.0": {
+   "component": "pillow",
+   "reason": "12.3.0 is the newest Pillow wheel for Python 3.10 (the PC node's interpreter); the fixes are in 13.0.0 (Python >= 3.11). Since 0.156 the internet exit opens images with formats=JPEG/PNG/GIF/WEBP only, so the TIFF, EPS/Ghostscript, PDF, BMP, FlashPix, MSP, Spider, Tar, XBM, WMF decoders of the advisories are never reached from the network; the exit never saves TIFF or PDF, never renders text, never quantizes. Still reachable: the JPEG, PNG, GIF and WebP decoders (e.g. GHSA-8g5g-8vmr-9782 heap overflow in JPEG decode, GHSA-g4qv-2jxx-769h quadratic PNG eXIf, GHSA-74r2-7ff9-mjj2 GIF comments) with crafted images from a web page at an internet exit. Open: move the PC node to Python 3.11+ and Pillow 13, or shrink images in a helper process.",
+   "until": "2027-01-31"
+  },
+  "GHSA-wrw7-89jp-8q8g": {
+   "component": "glib",
+   "reason": "Unsoundness in glib::VariantStrIter (Linux desktop shell only, pulled in by webkit2gtk bindings); the shell never iterates a GVariant string array; the pinned version follows the wry/tao release line.",
+   "until": "2027-03-31"
+  },
+  "RUSTSEC-2024-0370": {
+   "component": "proc-macro-error",
+   "reason": "Unmaintained procedural-macro helper, compile time only (a dependency of the gtk bindings' macros); nothing of it is in the shipped binary.",
+   "until": "2027-03-31"
+  }
+ }
+}

@@ -1,0 +1,4 @@
+phase            plain    codebook  factor
+connect            4188 B   2617 B  1.60
+5 chat messages    4209 B   3789 B  1.11
+chat messages delivered (plain/codebook): 5 5
