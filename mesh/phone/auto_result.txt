@@ -1,0 +1,10 @@
+codec | before: single tone (goodput bit/s) | after: best profile (goodput bit/s) | table
+amrnb_12k2 | 270 | multiband16x5 442 | {'fsk16x16': 144, 'fsk16x10': 223, 'fsk32x10': 270, 'multiband10x3': 440, 'multiband16x5': 442, 'multiband20x6': 421, 'ofdm': 107}
+amrnb_7k4 | 144 | fsk16x16 144 | {'fsk16x16': 144, 'fsk16x10': 0, 'fsk32x10': 0, 'multiband10x3': 0, 'multiband16x5': 0, 'multiband20x6': 0}
+amrnb_4k75 | 0 | None 0 | {'fsk16x16': 0, 'fsk16x10': 0, 'fsk32x10': 0, 'multiband16x5': 0, 'multiband20x6': 0}
+gsm_fr | 144 | ofdm 360 | {'fsk16x16': 144, 'fsk16x10': 0, 'fsk32x10': 0, 'multiband10x3': 173, 'multiband16x5': 239, 'multiband20x6': 195, 'ofdm': 360}
+amrwb_12k65 | 270 | multiband16x5 348 | {'fsk16x16': 144, 'fsk16x10': 223, 'fsk32x10': 270, 'multiband10x3': 0, 'multiband16x5': 348, 'multiband20x6': 263, 'ofdm': 271}
+amrwb_23k85 | 270 | ofdm 690 | {'fsk16x16': 144, 'fsk16x10': 223, 'fsk32x10': 270, 'multiband10x3': 440, 'multiband16x5': 420, 'multiband20x6': 0, 'ofdm': 690}
+opus_nb_24k | 270 | ofdm 851 | {'fsk16x16': 144, 'fsk16x10': 223, 'fsk32x10': 270, 'multiband10x3': 440, 'multiband16x5': 442, 'multiband20x6': 421, 'ofdm': 851}
+opus_nb_32k | 270 | ofdm 1333 | {'fsk16x16': 144, 'fsk16x10': 223, 'fsk32x10': 270, 'multiband10x3': 440, 'multiband16x5': 442, 'multiband20x6': 421, 'ofdm': 1333}
+opus_nb_64k | 270 | ofdm 1446 | {'fsk16x16': 144, 'fsk16x10': 223, 'fsk32x10': 270, 'multiband10x3': 440, 'multiband16x5': 442, 'multiband20x6': 421, 'ofdm': 1446}

@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>BYTE Mesh</title>
+<style>
+:root{--deep:#0B1E2D;--surface:#14324A;--main:#1FA8C0;--flow:#5BE0D0;--accent:#8FD3FF;--glass:#E8F4F6;--warn:#FFC857;--red:#FF7A7A}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:radial-gradient(1200px 700px at 80% -10%,#1b4a6b 0%,var(--deep) 60%) fixed;color:var(--glass);
+ font:18px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#app{max-width:1100px;margin:0 auto;padding:14px 14px 96px}
+.glass{background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.03));border:1px solid rgba(143,211,255,.22);
+ border-radius:22px;box-shadow:0 10px 30px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.12);backdrop-filter:blur(14px);padding:16px;margin:12px 0}
+.header{display:flex;align-items:center;gap:12px}
+.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--main),var(--flow));display:grid;place-items:center;font-weight:800;color:#06202c}
+.name{font-size:22px;font-weight:700}.small{font-size:14px;opacity:.75}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:6px;background:var(--red)}.dot.on{background:var(--flow);box-shadow:0 0 10px var(--flow)}
+.chip{font-size:14px;padding:6px 10px;border-radius:12px;background:rgba(255,200,87,.12);border:1px solid rgba(255,200,87,.4);color:var(--warn)}
+.big{font-size:54px;font-weight:800;letter-spacing:-1px;background:linear-gradient(90deg,var(--glass),var(--flow));-webkit-background-clip:text;background-clip:text;color:transparent}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.stat{padding:12px;border-radius:16px;background:rgba(11,30,45,.55);border:1px solid rgba(91,224,208,.18)}
+.stat b{display:block;font-size:24px;color:var(--flow)}.stat span{font-size:13px;opacity:.8}
+.nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:6px;padding:10px;background:rgba(11,30,45,.85);backdrop-filter:blur(12px);border-top:1px solid rgba(143,211,255,.2);z-index:9}
+.nav button{flex:0 1 150px;background:none;border:0;color:var(--glass);opacity:.6;font-size:13px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px;border-radius:14px}
+.nav button svg{width:28px;height:28px}.nav button.on{opacity:1;background:rgba(31,168,192,.18)}
+button.btn,.choice button{background:linear-gradient(135deg,rgba(31,168,192,.35),rgba(91,224,208,.18));border:1px solid rgba(91,224,208,.45);color:var(--glass);
+ border-radius:16px;padding:12px 16px;font-size:17px;font-weight:600;cursor:pointer}
+button.btn:active{transform:scale(.97)}button.btn:disabled{opacity:.4}
+.choice{display:flex;flex-wrap:wrap;gap:8px}.choice button{background:rgba(255,255,255,.05);border-color:rgba(143,211,255,.25);font-weight:500}
+.choice button.on{background:linear-gradient(135deg,var(--main),var(--flow));color:#06202c;border-color:transparent}
+.row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.row:last-child{border-bottom:0}.row .r{margin-left:auto;text-align:right}
+.ic{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;background:rgba(91,224,208,.12);flex:none}
+.ic svg{width:20px;height:20px}
+.event{animation:slidein .6s ease}
+@keyframes slidein{from{opacity:0;transform:translateX(-14px);background:rgba(91,224,208,.25)}to{opacity:1;transform:none}}
+.route{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-weight:600}
+.route .node{padding:6px 10px;border-radius:12px;background:rgba(255,255,255,.08)}
+.route .hop{font-size:13px;opacity:.85;color:var(--accent)}
+iframe{width:100%;height:60vh;border:0;border-radius:16px;background:#0b1e2d}
+input[type=text]{width:100%;padding:12px 14px;border-radius:14px;border:1px solid rgba(143,211,255,.3);background:rgba(11,30,45,.7);color:var(--glass);font-size:17px}
+.toggle-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0}
+.sw{width:56px;height:32px;border-radius:16px;background:rgba(255,255,255,.15);position:relative;flex:none;cursor:pointer}
+.sw::after{content:"";position:absolute;left:4px;top:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s}
+.sw.on{background:linear-gradient(90deg,var(--main),var(--flow))}.sw.on::after{left:28px}
+.bubble{max-width:80%;padding:10px 14px;border-radius:18px;margin:6px 0;background:rgba(255,255,255,.08)}
+.bubble.out{margin-left:auto;background:linear-gradient(135deg,rgba(31,168,192,.5),rgba(91,224,208,.3))}
+.bubble small{display:block;opacity:.7;font-size:12px;margin-top:4px}
+.page{display:none}.page.on{display:block}
+h2{margin:0 0 10px;font-size:20px}
+.stream{height:6px;border-radius:3px;background:linear-gradient(90deg,transparent,var(--flow),transparent);background-size:200% 100%;animation:fl 1.2s linear infinite;margin:8px 0}
+@keyframes fl{from{background-position:200% 0}to{background-position:-200% 0}}
+.notice{color:var(--warn);font-size:15px}
+details summary{cursor:pointer;opacity:.85}
+.explain-text{display:none;font-size:11px;opacity:.75;margin-top:4px;line-height:1.3}.explain .explain-text{display:block}
+#upd{display:none;position:fixed;inset:0;z-index:99;background:#0b1e2d;color:#fff;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:16px}
+#upd h1{margin:0;font-size:28px}#upd button.big{font-size:20px;padding:14px 28px;border:0;border-radius:12px;background:#35c27a;color:#04210f}
+#upd a{color:#8fb;font-size:14px}
+</style>
+</head>
+<body>
+<div id="upd"><h1>Update required</h1>
+ <div id="updt">This version is too old for the BYTE network. The network stays locked until the app is updated.</div>
+ <button class="big" id="updb">Update now</button><div class="small" id="updm"></div>
+ <a href="#" id="updo">Keep working offline (without network)</a></div>
+<div id="app">
+ <div class="glass header">
+  <div class="logo">B</div>
+  <div><div class="name" id="name">BYTE</div><div class="small"><span class="dot" id="onl"></span><span id="onlt">…</span></div></div>
+  <div style="margin-left:auto" class="chip" id="chip">Software key</div>
+ </div>
+
+ <!-- START -->
+ <div class="page on" id="p-start">
+  <div class="glass">
+   <div class="small">Balance (test balance)</div>
+   <div class="big" id="balance">–</div>
+   <div class="grid" style="margin-top:10px">
+    <div class="stat" onclick="this.classList.toggle('explain')"><b id="z-relayed">0</b><span>relayed for others</span><small class="explain-text">Data from others that your device passed along.</small></div>
+    <div class="stat" onclick="this.classList.toggle('explain')"><b id="z-earned">0</b><span>Earned by relaying</span><small class="explain-text">BYTE that others paid you for relaying and for sharing your internet.</small></div>
+    <div class="stat" onclick="this.classList.toggle('explain')"><b id="z-paid">0</b><span>Network cost</span><small class="explain-text">BYTE spent on relaying along the way. Free routes cost nothing.</small></div>
+    <div class="stat" onclick="this.classList.toggle('explain')"><b id="z-surf">0</b><span>loaded by you</span><small class="explain-text">Web pages and data that you loaded yourself.</small></div>
+    <div class="stat" onclick="this.classList.toggle('explain')"><b id="z-exit">0</b><span>Internet fetched for others</span><small class="explain-text">How much internet your device fetched for others.</small></div>
+    <div class="stat"><b id="z-gift">0</b><span>gifted / received</span></div>
+   </div>
+  </div>
+  <div class="glass" id="calltoconnect"><h2>Call to connect</h2>
+    <div class="small">No internet? Call another BYTE user: the voice line carries encrypted data, and each of you relays for the next. Your number is hidden by default (CLIR). Your phone company still sees that a call happens and how long it lasts, never the content.</div>
+    <button class="btn" id="callbtn" disabled title="Needs the Android call layer (not built yet)">Call to connect</button>
+    <div class="small">Status: modem and burst layer tested in simulation; the dial and audio layer on Android is the next step (see docs/PHONE_CALL.md).</div></div>
+  <div class="glass"><h2>Connections</h2><div id="links"></div></div>
+  <div class="glass"><h2>History</h2><div id="history"></div></div>
+ </div>
+
+ <!-- BROWSER -->
+ <div class="page" id="p-browser">
+  <div class="glass">
+   <h2>Where to?</h2>
+   <div class="choice" id="targets"></div>
+   <div id="urlbox" style="margin-top:10px">
+    <div class="choice" id="suggestions"></div>
+    <div style="display:flex;gap:8px;margin-top:8px"><input type="text" id="url" value="https://en.wikipedia.org/wiki/Bluetooth"><button class="btn" onclick="check()">Check</button></div>
+   </div>
+   <div id="pagebox" style="display:none;margin-top:10px"><button class="btn" onclick="check()">Check</button></div>
+  </div>
+  <div class="glass" id="preview" style="display:none"></div>
+  <div class="glass" id="result" style="display:none"></div>
+ </div>
+
+ <!-- SEND -->
+ <div class="page" id="p-send">
+  <div class="glass">
+   <h2>Send to</h2>
+   <div class="choice" id="recipients"></div>
+   <h2 style="margin-top:14px">Amount</h2>
+   <div class="choice" id="amounts"></div>
+   <h2 style="margin-top:14px">Choose route <span class="small" id="routeprofile"></span></h2>
+   <div id="sendroutes" class="small">Choose a recipient and the routes will appear.</div>
+   <div class="toggle-row"><div>Send as a gift<div class="small">no return value, simply give it away</div></div><div class="sw" id="gift" onclick="this.classList.toggle('on')"></div></div>
+   <button class="btn" style="width:100%;margin-top:8px" onclick="send()" id="sendbtn">Send</button>
+   <div id="sendresult" style="margin-top:10px"></div>
+  </div>
+  <div class="glass"><h2>Receive</h2><div class="small">Others simply pick this device («<span id="myname"></span>») from their list. Payments without a chip are credited after the online check.</div></div>
+ </div>
+
+ <!-- CHAT -->
+ <div class="page" id="p-chat">
+  <div class="glass"><h2>Chat with</h2><div class="choice" id="contacts"></div></div>
+  <div class="glass" id="chatglass"><div id="chatlog" style="min-height:120px"></div>
+   <div style="display:flex;gap:8px;margin-top:10px"><input type="text" id="chattext" placeholder="Message"><button class="btn" onclick="chat()">Send</button></div>
+   <div class="small" style="margin-top:6px">End-to-end encrypted as an onion; if the recipient is away, a device along the way keeps the message.</div>
+  </div>
+ </div>
+
+ <!-- SETTINGS -->
+ <div class="page" id="p-settings">
+  <div class="glass">
+   <h2>Profile</h2>
+   <div class="choice" id="profiles"></div>
+   <div class="small" style="margin-top:8px" id="profiletext"></div>
+   <div class="small" style="margin-top:6px">Anonymous is always on: everything travels as an onion, no relay reads along.</div>
+  </div>
+  <div class="glass">
+   <h2>Sharing</h2>
+   <div class="toggle-row"><div>Share internet and relaying for free<div class="small">Price 0, no return value</div></div><div class="sw" id="free" onclick="freeShare()"></div></div>
+   <div class="row"><div>Relaying</div><div class="r"><button class="btn" onclick="price('price',-1)">−</button> <b id="p-relay">0</b> per byte <button class="btn" onclick="price('price',1)">+</button></div></div>
+   <div class="row" id="exitrow"><div>Exit to the internet</div><div class="r"><button class="btn" onclick="price('exit',-1)">−</button> <b id="p-exit">0</b> per byte <button class="btn" onclick="price('exit',1)">+</button></div></div>
+  </div>
+  <div class="glass"><details><summary><b>Advanced: allowed routes</b></summary><div id="checkboxes"></div></details></div>
+ </div>
+</div>
+
+<div class="nav">
+ <button class="on" data-s="start"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg>Start</button>
+ <button data-s="browser"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>Browser</button>
+ <button data-s="send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h14M13 6l6 6-6 6"/></svg>Send</button>
+ <button data-s="chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/></svg>Chat</button>
+ <button data-s="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>Settings</button>
+</div>
+
+<script>
+// Keys read from or sent to the node API are documented in docs/INTERFACE.md.
+const T = (location.hash.match(/t=([^&]+)/) || [])[1] || sessionStorage.getItem("t") || "";
+if (T) sessionStorage.setItem("t", T);
+const ICON = {
+ bluetooth:'<svg viewBox="0 0 24 24" fill="none" stroke="#5BE0D0" stroke-width="2"><path d="M7 7l10 10-5 4V3l5 4L7 17"/></svg>',
+ wifi:'<svg viewBox="0 0 24 24" fill="none" stroke="#8FD3FF" stroke-width="2"><path d="M2 9a15 15 0 0120 0M5 12.5a10 10 0 0114 0M8.5 16a5 5 0 017 0"/><circle cx="12" cy="19" r="1"/></svg>',
+ internet:'<svg viewBox="0 0 24 24" fill="none" stroke="#8FD3FF" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/></svg>',
+ cellular:'<svg viewBox="0 0 24 24" fill="none" stroke="#8FD3FF" stroke-width="2"><rect x="7" y="3" width="10" height="18" rx="2"/></svg>',
+ satellite:'<svg viewBox="0 0 24 24" fill="none" stroke="#8FD3FF" stroke-width="2"><path d="M4 20l5-5M13 3l8 8-4 4-8-8z"/></svg>'};
+ICON.radio = '<svg viewBox="0 0 24 24" fill="none" stroke="#8FD3FF" stroke-width="2"><path d="M12 12v9M8 8a6 6 0 018 0M5 5a10 10 0 0114 0"/></svg>';
+ICON.cable = '<svg viewBox="0 0 24 24" fill="none" stroke="#8FD3FF" stroke-width="2"><path d="M4 12h6M14 12h6M10 8v8h4V8z"/></svg>';
+ICON.nearby = '<svg viewBox="0 0 24 24" fill="none" stroke="#8FD3FF" stroke-width="2"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/><path d="M13 4h7v7M4 13v7h7"/></svg>';
+const KIND = {call:"Phone call", bluetooth:"Bluetooth", wlan:"Wi-Fi", internet:"Internet", mobilfunk:"Mobile", satellit:"Satellite", funk:"Radio", kabel:"Cable", nah:"Nearby"};
+let S = null, seen = new Set(), target = null, recipient = null, amount = 1000, contact = null, lastPreview = null;
+const fmt = n => (n == null ? "–" : Math.round(n).toLocaleString("en-US"));
+const kb = n => n >= 1048576 ? (n/1048576).toFixed(2) + " MB" : n >= 1024 ? (n/1024).toFixed(1) + " kB" : n + " B";
+const duration = ms => ms >= 1000 ? (ms/1000).toFixed(1) + " s" : ms + " ms";
+async function api(p, d) {
+ const r = await fetch(p, {method: d ? "POST" : "GET", headers: {"X-Byte-Token": T, "Content-Type": "application/json"}, body: d ? JSON.stringify(d) : undefined});
+ const j = await r.json(); if (j.error) throw new Error(j.error); return j;
+}
+document.querySelectorAll(".nav button").forEach(b => b.onclick = () => {
+ document.querySelectorAll(".nav button").forEach(x => x.classList.toggle("on", x === b));
+ document.querySelectorAll(".page").forEach(x => x.classList.toggle("on", x.id === "p-" + b.dataset.s));
+});
+function routeHtml(names, kinds, me) {
+ let h = `<span class="node">${me}</span>`;
+ names.forEach((n, i) => h += `<span class="hop">${ICON[kinds[i]] ? '<span class="ic" style="display:inline-grid;width:26px;height:26px">' + ICON[kinds[i]] + '</span>' : ''} ${KIND[kinds[i]] || kinds[i]} →</span><span class="node">${n}</span>`);
+ return `<div class="route">${h}</div>`;
+}
+let autoTried = false, offlineOnly = false;   // "work offline" chosen: the network stays paused, local functions (vault, receipts) stay usable
+window.updateResult = m => { document.getElementById("updm").textContent = m; };
+document.getElementById("updb").onclick = async () => {
+ document.getElementById("updm").textContent = "…";
+ try {
+  const r = await api("/api/update/check", {});
+  if (window.ByteUpdate && r.downloaded) ByteUpdate.install();
+  else updateResult(r.downloaded ? "Update ready, install it from the file manager" : (r.error || "Update not available yet"));
+ } catch (e) { updateResult(e.message); }
+};
+document.getElementById("updo").onclick = e => { e.preventDefault(); offlineOnly = true; load(); };
+async function load() {
+ try { S = await api("/api/status"); } catch (e) { document.getElementById("onlt").textContent = "Node unreachable"; return; }
+ const u = S.update || {};
+ if (u.available && u.downloaded && window.ByteUpdate && !autoTried) { autoTried = true; ByteUpdate.install(); }   // install a checked update by itself
+ document.getElementById("upd").style.display = (u.blocked && !offlineOnly) ? "flex" : "none";
+ document.getElementById("name").textContent = "BYTE · " + S.name;
+ document.getElementById("myname").textContent = S.name;
+ document.getElementById("onl").classList.toggle("on", S.online);
+ document.getElementById("onlt").textContent = (S.online ? "online" : "offline") + " · Mesh: " + S.mesh.join(", ");
+ document.getElementById("chip").textContent = "Software key, no chip";
+ document.getElementById("chip").title = S.chip;
+ document.getElementById("balance").textContent = fmt(S.balance);
+ const z = S.counters;
+ document.getElementById("z-relayed").textContent = kb(z.relayed_bytes);
+ document.getElementById("z-earned").textContent = fmt(z.earned);
+ document.getElementById("z-paid").textContent = fmt(z.paid);
+ document.getElementById("z-surf").textContent = kb(z.received_bytes);
+ document.getElementById("z-exit").textContent = kb(z.exit_bytes);
+ document.getElementById("z-gift").textContent = fmt(z.gifted_out) + " / " + fmt(z.gifted_in);
+ document.getElementById("links").innerHTML = S.links.length ? S.links.map(l => `<div class="row"><div class="ic">${ICON[l.kind] || ""}</div>
+   <div><b>${l.name}</b><div class="small">${KIND[l.kind] || l.kind}</div></div>
+   <div class="r"><b>${l.kbit ? (l.kbit >= 1000 ? (l.kbit/1000).toFixed(1) + " Mbit/s" : l.kbit + " kbit/s") : "measuring …"}</b><div class="small">${l.rtt_ms ? l.rtt_ms + " ms" : ""} · ${kb(l.bytes)}</div></div></div>`).join("")
+   : '<div class="small">No neighbor connected yet.</div>';
+ const v = document.getElementById("history");
+ const fresh = S.events.filter(e => !seen.has(e.t + e.text)).filter(e => !["listen"].includes(e.type));
+ fresh.forEach(e => { seen.add(e.t + e.text);
+   const d = document.createElement("div"); d.className = "row event";
+   d.innerHTML = `<div class="ic">${{relayed:"⇄",earned:"＋",paid:"−",sent:"−",received:"＋",gift_in:"🎁",gift_out:"🎁",chat:"✉",browser:"◎",target:"↗",connected:"⚭",disconnected:"✕",reconcile:"≡",invoice_out:"§",stored:"⏸",error:"!"}[e.type] || "•"}</div><div>${e.text}<div class="small">${e.time}</div></div>`;
+   v.prepend(d); });
+ while (v.children.length > 40) v.lastChild.remove();
+ // selection lists
+ const targets = [{type: "web", title: "Internet", sub: S.targets.exits.map(a => a.name).join(", ") || "no exit"}]
+   .concat(S.targets.pages.map(s => ({type: "page", node: s.node, service: s.service, title: s.title, sub: "BYTE page on " + s.name})));
+ const tk = targets.map(x => JSON.stringify([x.type, x.node, x.service])).join();
+ if (tk !== document.getElementById("targets").dataset.k) {
+  document.getElementById("targets").dataset.k = tk;
+  if (!target) target = targets[0];
+  document.getElementById("targets").innerHTML = targets.map((x, i) => `<button data-i="${i}" class="${target && x.type === target.type && x.service === target.service ? "on" : ""}">${x.title}<div class="small">${x.sub}</div></button>`).join("");
+  document.querySelectorAll("#targets button").forEach(b => b.onclick = () => { target = targets[b.dataset.i];
+   document.querySelectorAll("#targets button").forEach(x => x.classList.toggle("on", x === b));
+   document.getElementById("urlbox").style.display = target.type === "web" ? "" : "none";
+   document.getElementById("pagebox").style.display = target.type === "web" ? "none" : ""; });
+ }
+ list("recipients", S.targets.recipients, () => recipient, x => { recipient = x; sendRoute = null; sendRoutesKey = null; });
+ showSendRoutes();
+ list("contacts", S.targets.recipients, () => contact, x => { contact = x; showChat(); });
+ showChat();
+ // settings
+ const prof = (S.settings || {}).profile || "cheapest";
+ document.getElementById("profiles").innerHTML = Object.entries(S.profiles).map(([k, t]) => `<button data-p="${k}" class="${k === prof ? "on" : ""}">${t}</button>`).join("");
+ document.querySelectorAll("#profiles button").forEach(b => b.onclick = () => api("/api/settings", {profil: b.dataset.p}).then(load));
+ document.getElementById("profiletext").textContent = {cheapest: "Cheapest: the lowest-cost route, even if it is slower.", fast: "Fast: the fastest route for large amounts of data, even if it costs more. Sending and chat still use the cheapest.", offline: "Offline: never use the internet as a transport; Bluetooth, Wi-Fi, mobile and satellite are fine."}[prof];
+ document.getElementById("free").classList.toggle("on", !!S.free_on);
+ document.getElementById("p-relay").textContent = S.price;
+ document.getElementById("exitrow").style.display = S.exit && S.exit.active ? "" : "none";
+ document.getElementById("p-exit").textContent = S.exit ? S.exit.price : 0;
+ const hk = document.getElementById("checkboxes");
+ if (!hk.dataset.done || hk.dataset.k !== JSON.stringify(S.settings)) {
+  hk.dataset.done = 1; hk.dataset.k = JSON.stringify(S.settings);
+  hk.innerHTML = [["send", "Send and chat"], ["browse", "Browsing"]].map(([b, t]) => `<div style="margin-top:10px"><b>${t}</b><div class="choice" style="margin-top:6px">` +
+   Object.entries(S.kinds).map(([a, at]) => { const on = (((S.settings[b] || {}).toggles) || {})[a] !== false;
+    return `<button data-b="${b}" data-a="${a}" class="${on ? "on" : ""}">${on ? "✓ " : ""}${at}</button>`; }).join("") + "</div></div>").join("");
+  hk.querySelectorAll("button").forEach(x => x.onclick = () => { const b = x.dataset.b; const h = Object.assign({}, ((S.settings[b] || {}).toggles) || {});
+   h[x.dataset.a] = !x.classList.contains("on"); api("/api/settings", {[b]: {toggles: h}}).then(load); });
+ }
+}
+function list(id, xs, get, set) {
+ const el = document.getElementById(id); const k = xs.map(x => x.node).join();
+ if (el.dataset.k === k) return; el.dataset.k = k;
+ if (!get() && xs.length) set(xs[0]);
+ el.innerHTML = xs.length ? xs.map((x, i) => `<button data-i="${i}" class="${get() && get().node === x.node ? "on" : ""}">${x.name}</button>`).join("") : '<div class="small">Nobody in range.</div>';
+ el.querySelectorAll("button").forEach(b => b.onclick = () => { set(xs[b.dataset.i]); el.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); });
+}
+document.getElementById("amounts").innerHTML = [100, 1000, 10000, 100000].map(b => `<button class="${b === amount ? "on" : ""}" data-b="${b}">${fmt(b)}</button>`).join("");
+document.querySelectorAll("#amounts button").forEach(b => b.onclick = () => { amount = +b.dataset.b; document.querySelectorAll("#amounts button").forEach(x => x.classList.toggle("on", x === b)); });
+document.getElementById("suggestions").innerHTML = ["https://en.wikipedia.org/wiki/Bluetooth", "https://example.com/", "https://en.wikipedia.org/wiki/Mesh_networking"].map(u => `<button data-u="${u}">${u.replace(/^https?:\/\//, "").slice(0, 34)}</button>`).join("");
+document.querySelectorAll("#suggestions button").forEach(b => b.onclick = () => { document.getElementById("url").value = b.dataset.u; check(); });
+function targetObj(extra) { return Object.assign(target.type === "web" ? {type: "web"} : {type: "page", node: target.node, service: target.service}, extra || {}); }
+async function check() {
+ const v = document.getElementById("preview"); v.style.display = ""; document.getElementById("result").style.display = "none";
+ v.innerHTML = '<h2>Checking size and cost …</h2><div class="stream"></div>';
+ try {
+  const adr = target.type === "web" ? document.getElementById("url").value : "";
+  const g = await api("/api/browser", {target: targetObj(), adresse: adr, form: "size"});
+  const sizes = g.head.sizes, w = g.stat.choice;
+  const auto = w.chosen.bottleneck_kbit < 3000 ? "reader_mode" : "full";
+  // cost per format on the chosen route (price per byte x estimated bytes)
+  const ppb = w.chosen.price_per_byte;
+  const estimate = f => sizes[f] + 700;
+  const time = f => Math.round(w.chosen.duration_ms + estimate(f) * 8 / Math.max(w.chosen.bottleneck_kbit, 1) * w.chosen.hops.length);
+  lastPreview = {adr, sizes, w, ppb};
+  v.innerHTML = `<h2>Route (${S.profiles[w.profile] || w.profile}${w.fair ? ", fairness lottery: new relay" : ""})</h2>${routeHtml(w.chosen.names, w.chosen.kinds, S.name)}
+   <div class="small" style="margin:6px 0">${ppb} per byte · bottleneck ${w.chosen.bottleneck_kbit >= 1000 ? (w.chosen.bottleneck_kbit/1000).toFixed(1) + " Mbit/s" : w.chosen.bottleneck_kbit + " kbit/s"} · original ${kb(g.head.original_bytes)} · check cost ${fmt(g.stat.cost)}</div>
+   <div class="grid" style="margin:10px 0">
+    ${["reader_mode", "full"].map(f => `<button class="btn" onclick="fetchPage('${f}')">${f === "reader_mode" ? "Reader mode" : "Full page"}${f === auto ? " ★" : ""}<div class="small">${kb(estimate(f))} · ${fmt(estimate(f) * ppb)} · ~${duration(time(f))}</div></button>`).join("")}
+   </div>
+   <div class="small">★ recommended for this connection (${auto === "reader_mode" ? "slow: text and small gray images" : "fast: the whole page"}).</div>
+   <details style="margin-top:8px" open><summary>Other routes (${w.list.length})</summary>${w.list.map(c => `<div class="row"><div>${routeHtml(c.names, c.kinds, S.name)}</div><div class="r">${c.price_per_byte} per byte<div class="small">~${duration(c.duration_ms)}</div></div></div>`).join("")}</details>`;
+  v.scrollIntoView({behavior: "smooth", block: "start"});
+ } catch (e) { v.innerHTML = `<div class="notice">${e.message}</div>`; }
+}
+async function fetchPage(form) {
+ const e = document.getElementById("result"); e.style.display = ""; e.innerHTML = '<h2>Loading over BYTE …</h2><div class="stream"></div>';
+ try {
+  const g = lastPreview.sizes; const max = Math.round((g[form] + 4096) * 1.3);
+  const r = await api("/api/browser", {target: targetObj({max_antwort: max, bytes: g[form]}), adresse: lastPreview.adr, form});
+  const st = r.stat;
+  e.innerHTML = `<div class="route" style="margin-bottom:6px">${routeHtml(st.choice.chosen.names, st.choice.chosen.kinds, S.name)}</div>
+   <div class="small">${form === "full" ? "Full page" : "Reader mode"} · ${kb(st.bytes)} · ${duration(st.duration_ms)} · cost ${fmt(st.cost)} · earned: ${Object.entries(st.shares).map(([n, b]) => n + " " + fmt(b)).join(", ")}</div>
+   <iframe sandbox="" id="frame"></iframe>`;
+  document.getElementById("frame").srcdoc = r.html;
+  e.scrollIntoView({behavior: "smooth", block: "start"});
+  load();
+ } catch (x) { e.innerHTML = `<div class="notice">${x.message}</div>`; }
+}
+let sendRoute = null, sendRoutesKey = null;
+async function showSendRoutes(force) {
+ if (!recipient || !S) return;
+ const k = recipient.node + "|" + JSON.stringify(S.settings) + "|" + S.links.map(l => l.name).join();
+ if (k === sendRoutesKey && !force) return; sendRoutesKey = k;
+ const el = document.getElementById("sendroutes");
+ try {
+  const r = await api("/api/routes", {area: "send", target: {type: "payment", node: recipient.node}, bytes: 1500});
+  document.getElementById("routeprofile").textContent = "(" + (S.profiles[r.profile] || r.profile) + ", allowed: " + r.allowed.map(a => KIND[a] || a).join(", ") + ")";
+  if (!r.list.length) { el.innerHTML = `<div class="notice">${r.note}</div>`; sendRoute = null; return; }
+  if (!sendRoute || !r.list.some(c => JSON.stringify(c.hops) === JSON.stringify(sendRoute))) sendRoute = r.chosen.hops;
+  el.innerHTML = r.list.map((c, i) => `<div class="row routechoice" data-i="${i}" style="cursor:pointer;border-radius:14px;padding:10px;${JSON.stringify(c.hops) === JSON.stringify(sendRoute) ? "background:rgba(91,224,208,.18);outline:1px solid var(--flow)" : ""}">
+    <div>${routeHtml(c.names, c.kinds, S.name)}<div class="small" style="margin-top:4px">${c.separate ? "no node knows sender and recipient at the same time" : "direct: the recipient sees that it comes from here"} · ${c.kinds.includes("internet") ? "over the internet" : "without internet"}${i === 0 ? " · recommended" : ""}</div></div>
+    <div class="r"><b>${fmt(c.price_per_byte * 1500)}</b> network cost<div class="small">${c.price_per_byte} per byte · ~${duration(c.duration_ms)}</div></div></div>`).join("");
+  el.querySelectorAll(".routechoice").forEach(d => d.onclick = () => { sendRoute = r.list[d.dataset.i].hops; sendRoutesKey = null; showSendRoutes(true); });
+ } catch (x) { el.innerHTML = `<div class="notice">${x.message}</div>`; }
+}
+async function send() {
+ const e = document.getElementById("sendresult"); if (!recipient) return;
+ e.innerHTML = '<div class="stream"></div>'; document.getElementById("sendbtn").disabled = true;
+ try {
+  const r = await api("/api/pay", {to: recipient.node, amount: amount, hops: sendRoute, gift: document.getElementById("gift").classList.contains("on")});
+  setTimeout(() => e.scrollIntoView({behavior: "smooth", block: "center"}), 50);
+  e.innerHTML = `${routeHtml(r.stat.choice.chosen.names, r.stat.choice.chosen.kinds, S.name)}<div class="small" style="margin-top:6px">${r.head.accepted ? "✓ arrived" : "✕ " + r.head.text} · signed in ${r.stat.signature_ms} ms · in transit ${duration(r.stat.duration_ms)} · network cost ${fmt(r.stat.cost)}</div>`;
+ } catch (x) { e.innerHTML = `<div class="notice">${x.message}</div>`; }
+ document.getElementById("sendbtn").disabled = false; load();
+}
+function showChat() {
+ if (!S) return; const el = document.getElementById("chatlog");
+ const xs = S.chat.filter(c => !contact || c.peer_id === contact.node || c.peer === contact.name);
+ const k = JSON.stringify(xs.map(c => [c.seq, c.state])); if (el.dataset.k === k) return; el.dataset.k = k;
+ setTimeout(() => document.getElementById("chatglass").scrollIntoView({block: "end"}), 50);
+ el.innerHTML = xs.map(c => `<div class="bubble ${c.direction} event">${c.text.replace(/</g, "&lt;")}<small>${c.time} · ${c.direction === "out" ? c.state + (c.route ? " · " + c.route.join(" → ") : "") : "from " + c.peer}</small></div>`).join("") || '<div class="small">No messages yet.</div>';
+}
+async function chat() {
+ const t = document.getElementById("chattext"); if (!contact || !t.value) return;
+ const text = t.value; t.value = "";
+ try { await api("/api/chat", {to: contact.node, text}); } catch (x) { document.getElementById("chatlog").insertAdjacentHTML("beforeend", `<div class="notice">${x.message}</div>`); }
+ load();
+}
+async function freeShare() { await api("/api/settings", {free: !document.getElementById("free").classList.contains("on")}); load(); }
+async function price(which, d) {
+ if (which === "price") await api("/api/settings", {price: Math.max(0, S.price + d)});
+ else await api("/api/settings", {exit: {price: Math.max(0, S.exit.price + d)}});
+ load();
+}
+// Demo: steps dictated by the node run like finger taps (same functions, same display)
+let commandNr = null;
+function tab(n) { document.querySelector(`.nav button[data-s="${n}"]`).click(); }
+function choose(id, text) { const b = [...document.querySelectorAll("#" + id + " button")].find(x => x.textContent.includes(text)); if (b) b.click(); return b; }
+async function command(b) {
+ if (!b || b.seq === commandNr) return; commandNr = b.seq; if (!S) return;
+ if (b.page) tab(b.page);
+ if (b.target) choose("targets", b.target);
+ if (b.url) document.getElementById("url").value = b.url;
+ if (b.to) { choose("recipients", b.to); choose("contacts", b.to); await showSendRoutes(true); }
+ if (b.route) { sendRoute = null; const r = await api("/api/routes", {area: "send", target: {type: "payment", node: recipient.node}, bytes: 1500});
+   const c = r.list.find(c => c.names.join(">") === b.route); if (c) sendRoute = c.hops; sendRoutesKey = null; await showSendRoutes(true);
+   document.getElementById("sendroutes").scrollIntoView({block: "center"}); }
+ if (b.amount) choose("amounts", Number(b.amount).toLocaleString("en-US"));
+ if (b.gift !== undefined) document.getElementById("gift").classList.toggle("on", !!b.gift);
+ if (b.action === "check") await check();
+ if (b.action === "reader_mode" || b.action === "full") await fetchPage(b.action);
+ if (b.action === "send") await send();
+ if (b.action === "chat") { document.getElementById("chattext").value = b.text; await chat(); }
+ if (b.scroll !== undefined) window.scrollTo(0, b.scroll === "bottom" ? document.body.scrollHeight : b.scroll);
+}
+const origLoad = load;
+let chain = Promise.resolve();   // steps one after another, never two at once
+load = async function () { await origLoad(); if (S) { const b = S.command; chain = chain.then(() => command(b)).catch(() => {}); } };
+load(); setInterval(load, 1500);
+</script>
+</body>
+</html>
