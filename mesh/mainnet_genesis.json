@@ -1,0 +1,16 @@
+{
+ "name": "BYTE | 2026-12-31T20:30:00Z | Dress rehearsal 10 of the main network: an empty start, no sample content, no gifts; every round certificate counts the same on every node, nothing is final under two chip places (0.180) | payout:whole | lot:place | seed:chip | stake:live | units:8 | supply:halving:32EB/20000/1YB/1EB/1000s | commit:node | pay:traffic | fees:work | committee:body",
+ "issuer": "0d4e472685c342c231f9efb4554c0e21cbbbbfdbfac7d190fabf2a6ad4532616",
+ "network": "c7b166c0a02c2e7a9c05a993077128ab7ac2cde64334cc595fd1245ada524e4f",
+ "allocation": [],
+ "kind": "fair",
+ "headline": "Dress rehearsal 10 of the main network: an empty start, no sample content, no gifts; every round certificate counts the same on every node, nothing is final under two chip places (0.180)",
+ "start": 1798749000,
+ "thanks": "Thank you, Satoshi. Decentral money, now a decentral internet.",
+ "max_supply": null,
+ "units_per_byte": 100000000,
+ "round_s": 1000,
+ "round_reward": 3200000000000000000000000000,
+ "halving_rounds": 20000,
+ "tail_reward": 100000000000000000000000000
+}
